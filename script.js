@@ -1,212 +1,115 @@
-const products = [
+const projects = [
   {
-    name: "Blazer urbano cintura marcada",
-    category: "feminino",
-    price: "R$ 697,00",
-    image:
-      "https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?auto=format&fit=crop&w=700&q=80",
+    title: "Concept ERP",
+    type: "sistema",
+    year: "2026",
+    description:
+      "Base de sistema de gestão com foco em organização, cadastros e fluxo operacional para empresas.",
+    tags: ["ERP", "Next.js", "Gestão"],
+    href: "concept-erp/",
   },
   {
-    name: "Vestido midi para noite",
-    category: "feminino",
-    price: "R$ 529,00",
-    image:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80",
+    title: "Fila de Projetos Piscinas",
+    type: "sistema",
+    year: "2026",
+    description:
+      "Ferramenta para controlar solicitações, aprovações, usuários e acompanhamento de projetos.",
+    tags: ["JavaScript", "Supabase", "Operação"],
+    href: "fila-projetos-piscinas/",
   },
   {
-    name: "Camisa masculina premium",
-    category: "masculino",
-    price: "R$ 349,00",
-    image:
-      "https://images.unsplash.com/photo-1506629905607-d405d7d3b0d2?auto=format&fit=crop&w=700&q=80",
+    title: "Sales Pipeline Manager",
+    type: "sistema",
+    year: "2026",
+    description:
+      "Estrutura para gestão de funil comercial, documentação técnica e organização de dados de vendas.",
+    tags: ["Pipeline", "API", "Vendas"],
+    href: "sales-pipeline-manager/",
   },
   {
-    name: "Jeans reto escuro",
-    category: "masculino",
-    price: "R$ 398,00",
-    image:
-      "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80",
+    title: "Portfólio Pessoal",
+    type: "web",
+    year: "2026",
+    description:
+      "Página pessoal responsiva para apresentar projetos, habilidades, método de trabalho e contato.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    href: "#inicio",
   },
   {
-    name: "Bolsa pequena statement",
-    category: "acessorios",
-    price: "R$ 596,00",
-    image:
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",
+    title: "Reels Edição",
+    type: "automacao",
+    year: "2026",
+    description:
+      "Organização de arquivos e materiais para apoiar rotinas de conteúdo, edição e publicação.",
+    tags: ["Arquivos", "Conteúdo", "Rotina"],
+    href: "reels-edicao/",
   },
   {
-    name: "Óculos fashion metal",
-    category: "acessorios",
-    price: "R$ 289,00",
-    image:
-      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Calca alfaiataria casual",
-    category: "feminino",
-    price: "R$ 488,00",
-    image:
-      "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Jaqueta jeans assinatura",
-    category: "masculino",
-    price: "R$ 589,00",
-    image:
-      "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=700&q=80",
+    title: "Organização iPhone",
+    type: "automacao",
+    year: "2026",
+    description:
+      "Scripts e relatórios para revisar arquivos, duplicados, prints e extensões exportadas do iPhone.",
+    tags: ["PowerShell", "CSV", "Diagnóstico"],
+    href: "corrigir_extensoes_iphone.ps1",
   },
 ];
 
-const grid = document.querySelector("#productGrid");
-const filters = document.querySelectorAll(".filter");
-const interestList = document.querySelector("#interestList");
-const interestCount = document.querySelector("#interestCount");
-const headerInterestCount = document.querySelector("#headerInterestCount");
-const interestTotal = document.querySelector("#interestTotal");
-const clearInterest = document.querySelector("#clearInterest");
+const projectGrid = document.querySelector("#projectGrid");
+const filterButtons = document.querySelectorAll(".filter");
 const contactForm = document.querySelector("#contactForm");
 const formFeedback = document.querySelector("#formFeedback");
-const selectedProducts = [];
 
-function parsePrice(price) {
-  return Number(price.replace("R$", "").replace(".", "").replace(",", ".").trim());
-}
+function renderProjects(type = "todos") {
+  const visibleProjects =
+    type === "todos" ? projects : projects.filter((project) => project.type === type);
 
-function formatCurrency(value) {
-  return value.toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  });
-}
-
-function renderProducts(category = "todos") {
-  const visibleProducts =
-    category === "todos"
-      ? products
-      : products.filter((product) => product.category === category);
-
-  grid.innerHTML = visibleProducts
+  projectGrid.innerHTML = visibleProjects
     .map(
-      (product) => `
-        <article class="product-card">
-          <img src="${product.image}" alt="${product.name}">
-          <div class="product-card__body">
-            <span>${product.category}</span>
-            <h3>${product.name}</h3>
-            <strong class="price">${product.price}</strong>
-            <button class="add-interest" type="button" data-product="${product.name}">
-              Adicionar à lista
-            </button>
-          </div>
-        </article>
-      `,
-    )
-    .join("");
-}
-
-function updateInterestList() {
-  const total = selectedProducts.reduce(
-    (sum, product) => sum + parsePrice(product.price),
-    0,
-  );
-
-  interestCount.textContent =
-    selectedProducts.length === 1
-      ? "1 item"
-      : `${selectedProducts.length} itens`;
-  headerInterestCount.textContent = selectedProducts.length;
-  interestTotal.textContent = formatCurrency(total);
-
-  if (!selectedProducts.length) {
-    interestList.innerHTML = "<p>Nenhum produto selecionado.</p>";
-    return;
-  }
-
-  interestList.innerHTML = selectedProducts
-    .map(
-      (product) => `
-        <article class="cart-item">
-          <img src="${product.image}" alt="${product.name}">
+      (project) => `
+        <article class="project-card">
           <div>
-            <span>${product.category}</span>
-            <strong>${product.name}</strong>
-            <small>Quantidade: 1</small>
+            <div class="project-card__meta">
+              <span>${project.type}</span>
+              <span>${project.year}</span>
+            </div>
+            <h3>${project.title}</h3>
+            <p>${project.description}</p>
+            <div class="project-card__tags">
+              ${project.tags.map((tag) => `<span>${tag}</span>`).join("")}
+            </div>
           </div>
-          <div class="cart-item__meta">
-            <strong>${product.price}</strong>
-            <button type="button" data-remove="${product.name}" aria-label="Remover ${product.name}">
-              Remover
-            </button>
-          </div>
+          <a href="${project.href}">Abrir projeto</a>
         </article>
       `,
     )
     .join("");
 }
 
-filters.forEach((button) => {
+filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    filters.forEach((item) => item.classList.remove("is-active"));
+    filterButtons.forEach((item) => item.classList.remove("is-active"));
     button.classList.add("is-active");
-    renderProducts(button.dataset.filter);
+    renderProjects(button.dataset.filter);
   });
-});
-
-grid.addEventListener("click", (event) => {
-  const button = event.target.closest(".add-interest");
-  if (!button) return;
-
-  const productName = button.dataset.product;
-  const product = products.find((item) => item.name === productName);
-  if (product && !selectedProducts.some((item) => item.name === productName)) {
-    selectedProducts.push(product);
-  }
-
-  button.textContent = "Adicionado";
-  button.disabled = true;
-  updateInterestList();
-});
-
-interestList.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-remove]");
-  if (!button) return;
-
-  const productName = button.dataset.remove;
-  const index = selectedProducts.findIndex((product) => product.name === productName);
-  if (index >= 0) {
-    selectedProducts.splice(index, 1);
-  }
-
-  document.querySelectorAll(".add-interest").forEach((addButton) => {
-    if (addButton.dataset.product === productName) {
-      addButton.textContent = "Adicionar à lista";
-      addButton.disabled = false;
-    }
-  });
-
-  updateInterestList();
-});
-
-clearInterest.addEventListener("click", () => {
-  selectedProducts.length = 0;
-  document.querySelectorAll(".add-interest").forEach((button) => {
-    button.textContent = "Adicionar à lista";
-    button.disabled = false;
-  });
-  updateInterestList();
 });
 
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  const name = new FormData(contactForm).get("name");
-  const productsText = selectedProducts.length
-    ? ` Produtos selecionados: ${selectedProducts
-        .map((product) => product.name)
-        .join(", ")}. Total estimado: ${interestTotal.textContent}.`
-    : "";
 
-  formFeedback.textContent = `Solicitação registrada, ${name}.${productsText} Em um projeto real, esses dados seriam enviados para uma API.`;
+  const formData = new FormData(contactForm);
+  const name = formData.get("name").trim();
+  const email = formData.get("email").trim();
+  const message = formData.get("message").trim();
+  const subject = encodeURIComponent(`Contato pelo portfólio - ${name}`);
+  const body = encodeURIComponent(
+    `Nome: ${name}\nE-mail: ${email}\n\nMensagem:\n${message}`,
+  );
+
+  formFeedback.textContent =
+    "Mensagem preparada. Se o seu navegador permitir, o app de e-mail será aberto agora.";
+  window.location.href = `mailto:seuemail@exemplo.com?subject=${subject}&body=${body}`;
   contactForm.reset();
 });
 
-renderProducts();
+renderProjects();
