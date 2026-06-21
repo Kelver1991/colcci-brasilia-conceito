@@ -5,189 +5,211 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfólio de Kelver Mendes, com projetos de sistemas web, automações, gestão comercial e interfaces digitais."
+      content="Conceito moderno de vitrine digital para uma loja de moda premium em Brasília, com coleções, produtos, benefícios e atendimento."
     />
-    <title>Kelver Mendes | Portfólio</title>
-    <link rel="stylesheet" href="styles.css?v=1" />
+    <title>Vitrine Brasília | Conceito de Moda Premium</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css?v=8" />
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#inicio" aria-label="Início do portfólio">
-        <span>Kelver</span>
-        <strong>Mendes</strong>
+      <a class="brand" href="#inicio" aria-label="Início Vitrine Brasília">
+        <span>VITRINE</span>
+        <small>Brasília</small>
       </a>
 
       <nav class="nav" aria-label="Menu principal">
-        <a href="#sobre">Sobre</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#habilidades">Habilidades</a>
+        <a href="#colecoes">Coleções</a>
+        <a href="#vitrine">Vitrine</a>
+        <a href="#loja">Loja</a>
         <a href="#contato">Contato</a>
       </nav>
 
-      <a class="topbar__action" href="#contato">Fale comigo</a>
+      <div class="header-actions">
+        <a class="service-link" href="#contato">Atendimento</a>
+        <a class="cart-link" href="#carrinho" aria-label="Ver carrinho de interesse">
+          <span class="cart-icon" aria-hidden="true"></span>
+          <strong id="headerInterestCount">0</strong>
+        </a>
+      </div>
     </header>
 
     <main>
       <section class="hero" id="inicio">
         <div class="hero__content">
-          <p class="eyebrow">Portfólio pessoal</p>
-          <h1>Crio soluções digitais úteis, bonitas e prontas para o dia a dia.</h1>
+          <p class="eyebrow">Nova experiência de moda em Brasília</p>
+          <h1>Vitrine Brasília</h1>
           <p>
-            Sou Kelver Mendes. Desenvolvo páginas, sistemas web, automações e
-            ferramentas que ajudam negócios a organizar processos, atender
-            melhor e vender com mais clareza.
+            Uma vitrine digital para lançamentos, curadoria local, provador
+            agendado e atendimento rápido para quem vive a cidade com estilo.
           </p>
           <div class="hero__actions">
-            <a class="button button--primary" href="#projetos">Ver projetos</a>
-            <a class="button button--ghost" href="#sobre">Conhecer meu trabalho</a>
+            <a class="button button--dark" href="#vitrine">Ver vitrine</a>
+            <a class="button button--light" href="#loja">Encontrar loja</a>
           </div>
         </div>
-
-        <aside class="profile-panel" aria-label="Resumo profissional">
-          <img
-            src="foto-perfil-instagram-tratada.png"
-            alt="Foto de perfil de Kelver Mendes"
-          />
-          <div>
-            <span>Disponível para novos projetos</span>
-            <strong>Front-end, sistemas internos e automações</strong>
-          </div>
-        </aside>
       </section>
 
-      <section class="stats" aria-label="Destaques">
+      <section class="benefits" aria-label="Benefícios">
         <article>
-          <strong>HTML, CSS e JS</strong>
-          <span>Interfaces responsivas e publicáveis</span>
+          <strong>Retire na loja</strong>
+          <span>Separe suas peças e experimente presencialmente.</span>
         </article>
         <article>
-          <strong>Processos reais</strong>
-          <span>Sistemas pensados para operação, venda e atendimento</span>
+          <strong>Curadoria local</strong>
+          <span>Looks pensados para eventos, trabalho e fim de semana.</span>
         </article>
         <article>
-          <strong>GitHub Pages</strong>
-          <span>Projetos organizados para apresentação online</span>
+          <strong>Atendimento direto</strong>
+          <span>Envie uma solicitação pelo formulário do site.</span>
         </article>
       </section>
 
-      <section class="section about" id="sobre">
+      <section class="section" id="colecoes">
         <div class="section__header">
-          <p class="eyebrow">Sobre mim</p>
-          <h2>Transformo ideias em ferramentas claras para pessoas e empresas.</h2>
+          <p class="eyebrow">Coleções</p>
+          <h2>Moda urbana com leitura brasiliense</h2>
+          <p>
+            Em vez de ser apenas um catálogo, o site organiza peças por
+            ocasiões reais: trabalho, jantar, viagem, balada e presente.
+          </p>
         </div>
-        <div class="about__grid">
-          <p>
-            Gosto de construir soluções que resolvem problemas concretos:
-            organizar filas de projetos, criar vitrines digitais, melhorar
-            processos comerciais e transformar planilhas soltas em fluxos mais
-            fáceis de acompanhar.
-          </p>
-          <p>
-            Meu foco é entregar interfaces simples de usar, com visual
-            profissional, boa estrutura de código e espaço para evoluir. Cada
-            projeto aqui é parte do meu caminho de aprendizado e prática.
-          </p>
+
+        <div class="collections">
+          <article class="collection collection--large">
+            <img
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80"
+              alt="Modelo usando look urbano em ensaio de moda"
+            />
+            <div>
+              <span>Feminino</span>
+              <h3>Alfaiataria leve, jeans e vestidos de impacto</h3>
+            </div>
+          </article>
+          <article class="collection">
+            <img
+              src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=900&q=80"
+              alt="Modelo masculino com look casual moderno"
+            />
+            <div>
+              <span>Masculino</span>
+              <h3>Camisas, polos, denim e peças versáteis</h3>
+            </div>
+          </article>
+          <article class="collection">
+            <img
+              src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80"
+              alt="Detalhe de acessórios e composição de moda"
+            />
+            <div>
+              <span>Acessórios</span>
+              <h3>Bolsas, óculos, calçados e presentes</h3>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section class="section section--tint" id="projetos">
+      <section class="section section--muted" id="vitrine">
         <div class="section__header section__header--row">
           <div>
-            <p class="eyebrow">Projetos</p>
-            <h2>Trabalhos em destaque</h2>
+            <p class="eyebrow">Vitrine</p>
+            <h2>Produtos em destaque</h2>
           </div>
-
-          <div class="filters" aria-label="Filtrar projetos">
+          <div class="filters" aria-label="Filtrar produtos">
             <button class="filter is-active" type="button" data-filter="todos">Todos</button>
-            <button class="filter" type="button" data-filter="web">Web</button>
-            <button class="filter" type="button" data-filter="sistema">Sistemas</button>
-            <button class="filter" type="button" data-filter="automacao">Automação</button>
+            <button class="filter" type="button" data-filter="feminino">Feminino</button>
+            <button class="filter" type="button" data-filter="masculino">Masculino</button>
+            <button class="filter" type="button" data-filter="acessorios">Acessórios</button>
           </div>
         </div>
 
-        <div class="project-grid" id="projectGrid"></div>
-      </section>
+        <div class="shop-layout">
+          <div class="product-grid" id="productGrid"></div>
 
-      <section class="section skills" id="habilidades">
-        <div class="section__header">
-          <p class="eyebrow">Habilidades</p>
-          <h2>O que posso construir com você</h2>
-        </div>
+          <aside class="cart-panel" id="carrinho" aria-live="polite">
+            <div class="cart-panel__header">
+              <div>
+                <p class="eyebrow">Resumo</p>
+                <h3>Carrinho de interesse</h3>
+              </div>
+              <strong id="interestCount">0 itens</strong>
+            </div>
 
-        <div class="skills__grid">
-          <article>
-            <span>01</span>
-            <h3>Sites e páginas</h3>
-            <p>Portfólios, vitrines digitais, páginas institucionais e experiências responsivas.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Sistemas internos</h3>
-            <p>Dashboards, filas de atendimento, cadastros, permissões e fluxos de trabalho.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Automação</h3>
-            <p>Organização de arquivos, diagnósticos, planilhas, relatórios e tarefas repetitivas.</p>
-          </article>
-          <article>
-            <span>04</span>
-            <h3>Publicação</h3>
-            <p>Versionamento com Git, GitHub, páginas publicadas e documentação objetiva.</p>
-          </article>
+            <div class="cart-list" id="interestList">
+              <p>Nenhum produto selecionado.</p>
+            </div>
+
+            <div class="cart-total">
+              <span>Total estimado</span>
+              <strong id="interestTotal">R$ 0,00</strong>
+            </div>
+
+            <div class="cart-actions">
+              <a class="button button--dark" href="#contato">Solicitar atendimento</a>
+              <button class="clear-list" type="button" id="clearInterest">Limpar</button>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <section class="process">
+      <section class="lookbook">
         <div>
-          <p class="eyebrow">Como trabalho</p>
-          <h2>Primeiro entendo a operação. Depois desenho a solução.</h2>
+          <p class="eyebrow">Lookbook</p>
+          <h2>Monte uma experiência mais completa que o ecommerce comum</h2>
+          <p>
+            Adicione guias de tamanho, combinações prontas, prova agendada,
+            mapa da loja, destaques da semana e lista de interesse.
+          </p>
         </div>
-        <ol>
-          <li>Mapeio o objetivo, o público e o problema principal.</li>
-          <li>Crio uma primeira versão funcional para validar o caminho.</li>
-          <li>Refino layout, regras, responsividade e pequenos detalhes de uso.</li>
-          <li>Organizo os arquivos para manutenção, publicação e evolução.</li>
-        </ol>
+        <img
+          src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=80"
+          alt="Ensaio de moda em ambiente urbano"
+        />
+      </section>
+
+      <section class="section store" id="loja">
+        <div>
+          <p class="eyebrow">Loja física</p>
+          <h2>Moda premium em Brasília</h2>
+          <p>
+            Use esta área para inserir endereço real, horário de funcionamento,
+            link do Google Maps, fotos da vitrine e campanhas locais.
+          </p>
+        </div>
+        <div class="store__panel">
+          <strong>Atendimento</strong>
+          <span>Segunda a sabado, 10h as 22h</span>
+          <span>Domingo, 13h as 19h</span>
+          <a class="button button--dark" href="#contato">Solicitar atendimento</a>
+        </div>
       </section>
     </main>
 
     <footer class="footer" id="contato">
       <div>
-        <p class="eyebrow">Contato</p>
-        <h2>Vamos tirar sua ideia do papel?</h2>
+        <strong>Vitrine Brasília</strong>
         <p>
-          Me envie uma mensagem contando o que você quer criar. Posso ajudar com
-          uma página, um sistema simples, uma automação ou a evolução de um
-          projeto que já existe.
+          Projeto conceitual para estudo e portfólio, sem vínculo oficial com
+          marcas reais. Imagens usadas como referência visual autorizada por
+          bancos de imagem.
         </p>
-        <div class="contact-links">
-          <a href="mailto:seuemail@exemplo.com">seuemail@exemplo.com</a>
-          <a href="https://github.com/Kelver1991" target="_blank" rel="noreferrer">GitHub</a>
-        </div>
       </div>
-
       <form class="contact-form" id="contactForm">
-        <label for="name">Seu nome</label>
-        <input id="name" name="name" type="text" placeholder="Como posso te chamar?" required />
-
-        <label for="email">E-mail</label>
+        <label for="name">Solicitar atendimento</label>
+        <input id="name" name="name" type="text" placeholder="Seu nome" required />
         <input id="email" name="email" type="email" placeholder="seuemail@exemplo.com" required />
-
-        <label for="message">Mensagem</label>
+        <input id="phone" name="phone" type="tel" placeholder="Telefone opcional" />
         <textarea
           id="message"
           name="message"
-          rows="5"
-          placeholder="Conte brevemente o que você precisa"
-          required
+          rows="4"
+          placeholder="Conte quais peças ou estilos você procura"
         ></textarea>
-
-        <button type="submit">Preparar mensagem</button>
+        <button type="submit">Enviar solicitação</button>
         <p class="form-feedback" id="formFeedback" role="status"></p>
       </form>
     </footer>
 
-    <script src="script.js?v=1"></script>
+    <script src="script.js?v=8"></script>
   </body>
 </html>
